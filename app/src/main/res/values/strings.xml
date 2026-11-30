@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">RentNear</string>
+    <string name="discover">Discover</string>
+    <string name="map">Map</string>
+    <string name="add">Add</string>
+    <string name="library">Library</string>
+    <string name="discovery_title">Property Discovery</string>
+    <string name="map_title">Map Exploration • Dhaka</string>
+    <string name="editor_title">Add Property</string>
+    <string name="library_title">My Library</string>
+    <string name="discovery_placeholder">Find rental properties in Dhaka.</string>
+    <string name="map_placeholder">Explore rentals on a map of Dhaka.</string>
+    <string name="editor_placeholder">Create a rental listing.</string>
+    <string name="library_placeholder">Find your saved properties, listings, and drafts.</string>
+</resources>
