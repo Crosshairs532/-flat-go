@@ -100,6 +100,8 @@ fun RentNearApp() {
                 }
             }
         }
+
+
     }
 }
 
