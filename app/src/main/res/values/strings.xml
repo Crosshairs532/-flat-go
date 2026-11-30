@@ -8,7 +8,11 @@
     <string name="map_title">Map Exploration • Dhaka</string>
     <string name="editor_title">Add Property</string>
     <string name="library_title">My Library</string>
+<<<<<<< HEAD
+    <string name="discovery_placeholder">Find rental properties in Dhaka Mirpur.</string>
+=======
     <string name="discovery_placeholder">Find rental properties in Dhaka.</string>
+>>>>>>> 45b6503f59006d0affc4ac7d64640345d1d31d2f
     <string name="map_placeholder">Explore rentals on a map of Dhaka.</string>
     <string name="editor_placeholder">Create a rental listing.</string>
     <string name="library_placeholder">Find your saved properties, listings, and drafts.</string>
