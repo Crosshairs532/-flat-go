@@ -101,8 +101,6 @@ fun RentNearApp() {
                 }
             }
         }
-
-
     }
 }
 
@@ -118,10 +116,5 @@ internal fun TabPlaceholder(@StringRes message: Int) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        Button(
-            onClick = {}
-        ) {
-            Text(text = "Click me")
-        }
     }
 }
