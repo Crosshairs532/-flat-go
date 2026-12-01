@@ -54,3 +54,26 @@ Follow one day at a time. Source paths below are relative to the root in either 
 
 [Compose setup](https://developer.android.com/develop/ui/compose/setup) · [Navigation Compose](https://developer.android.com/develop/ui/compose/navigation) · [Gradle version catalogs](https://docs.gradle.org/current/userguide/version_catalogs.html) · [Mapbox Android setup](https://docs.mapbox.com/android/maps/guides/install/)
 
+## Before Module 2 · Profile navigation
+
+1. Copy `profile_title`, `open_profile`, `back`, `profile_demo_name`, and `profile_demo_email` from `app/src/main/res/values/strings.xml`. Remove `profile_placeholder` if you copied the earlier version.
+2. Copy `app/src/main/java/com/rentnear/app/ui/ProfileScreen.kt`. `ProfileScreen(onBack)` uses a separate scaffold so the tab bar is out of view while Profile is open. Its scrollable column shows a teal avatar and the two static demo values.
+3. Replace `app/src/main/java/com/rentnear/app/ui/RentNearApp.kt` with the updated file. `RentNearTabScreen()` draws the shared toolbar and bottom bar. `RentNearApp()` pushes the `profile` route onto the current tab’s back stack and sets the opening and closing slide animations there.
+4. Build and run. Open Profile from a tab, check that the tab bar is hidden, and use the toolbar arrow to return. Open Profile again and use Android Back. Repeat from another tab to confirm it returns to the correct screen.
+
+[Navigation Compose](https://developer.android.com/develop/ui/compose/navigation)
+
+## Module 2 · Day 3
+
+The Kotlin paths below start at `app/src/main/java/com/rentnear/app/`. Begin with the Module 1 tabs and dummy Profile described above.
+
+1. Copy `gradle/libs.versions.toml`, `build.gradle.kts`, and `app/build.gradle.kts`. These enable Hilt, Room, and KSP, declare the storage and lifecycle dependencies, and export the database schema to `app/schemas/`. Keep the existing Mapbox options in the Gradle files.
+2. Copy `RentNearApplication.kt` and the changes in `app/src/main/AndroidManifest.xml` to initialize Hilt. Copy `app/src/main/res/xml/data_extraction_rules.xml` to exclude the local account data from backup and device transfer. Copy `data/local/AccountDao.kt`, `data/local/RentNearDatabase.kt`, `di/StorageModule.kt`, and the versioned schema under `app/schemas/`. `AccountDao.insert()` ignores an insert that would duplicate an email. `StorageModule.database()` opens a single Room database.
+3. Copy `data/auth/PasswordHasher.kt` and `data/auth/AuthRepository.kt`. `PasswordHasher.create()` generates a random salt and a PBKDF2 digest off the UI thread. `matches()` verifies a supplied password using the saved parameters. `AuthRepository.register()` inserts the account. `signIn()` looks up that account and verifies the password.
+4. Copy `ui/auth/AuthViewModel.kt`, `ui/auth/AuthScreens.kt`, and the current `app/src/main/res/values/strings.xml`. `AuthViewModel.register()` checks the name, email, password and confirmation. `signIn()` validates credentials. `AuthScreen()` renders both forms and passes their values to the ViewModel.
+5. Copy `MainActivity.kt`. It shows `AuthScreen()` on launch and switches to the existing `RentNearApp()` when `AuthViewModel.signIn()` validates the credentials. The sign-in flag lives in the Activity’s ViewModel. Keep the Module 1 versions of `ui/RentNearApp.kt` and `ui/ProfileScreen.kt` from the preceding section.
+6. Build with `.\gradlew.bat :app:assembleDebug :app:lintDebug`. Enable airplane mode on a test device and create an account with a made-up email. Check that registration rejects a mismatched password and a duplicate email. Try signing in with the wrong password and then the correct one. Open the dummy Profile from Discover and use Back to return.
+7. Copy `app/src/androidTest/java/com/rentnear/app/LocalAuthSmokeTest.kt` and `app/src/androidTest/java/com/rentnear/app/ComposeAuthVerification.kt`. Run `.\gradlew.bat :app:connectedDebugAndroidTest` on a separate test device. `registerAndSignInLocally()` covers the Room account and credential checks. `createAccountSignInAndOpenModuleOneProfile()` covers the actual forms and dummy Profile using a synthetic account.
+
+[Room](https://developer.android.com/training/data-storage/room) · [Hilt](https://developer.android.com/training/dependency-injection/hilt-android)
+

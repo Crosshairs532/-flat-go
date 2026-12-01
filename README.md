@@ -10,11 +10,13 @@ Open the repository root in Android Studio, configure a Gradle JDK (JDK 22 was u
 .\gradlew.bat :app:assembleDebug :app:lintDebug
 ```
 
-Discover, Map, Add, and Library have placeholder screens. The optional Mapbox build adds a Dhaka basemap to the Map tab. See the reproduction guide for configuration and checks.
+Choose **Sign Up** to create a mock account on your device. Use a made-up email and a demo password. Sign in to open Discover, Map, Add, and Library. Their top-right Profile button opens the Module 1 dummy profile. Your account remains in Room. After the app process ends, enter your credentials again.
+
+The four tabs have placeholder screens. The optional Mapbox build adds a Dhaka basemap to the Map tab. See the reproduction guide for configuration and checks.
 
 ## Architecture and services
 
-Compose and Material 3 render the UI. Navigation Compose manages screen routes. Later modules add ViewModels, Hilt, Coroutines, and Flow. Room will supply listing data through `PropertyRepository`. `AuthRepository` will manage local accounts and sessions with Room and Preferences DataStore. Retrofit, OkHttp, and Kotlinx Serialization will import the hosted sample JSON. Coil will load photos, and WorkManager will refresh sample data.
+Compose and Material 3 render the UI. Navigation Compose manages screen routes. Hilt provides Room and `AuthRepository` to the ViewModel. Coroutines perform storage and hashing work, and StateFlow supplies form and sign-in state. Room stores local accounts with salted password hashes. Later modules use Room as the listing source through `PropertyRepository`, Retrofit, OkHttp, and Kotlinx Serialization for feed imports, Coil for photos, and WorkManager for refresh.
 
 The demo budget is **৳0**. The first map candidate is Mapbox’s card-free trial, with MapLibre Compose and MapTiler Cloud Free as the fallback. The sample feed is intended for static hosting on GitHub over HTTPS. Photos are in scope. Video walkthroughs are pending confirmation.
 
